@@ -1,5 +1,5 @@
 
-#include "turningmachine.h"
+#include "turingmachine.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -38,7 +38,7 @@ std::vector<std::string> split(const std::string& s, char sep) {
         out.push_back(cur);
     return out;
 }
-bool turningmachine::get_states(std::string &input) {
+bool turingmachine::get_states(std::string &input) {
     int length = input.length();
     if (length < 2 || input[1]!='Q') {
         return false;
@@ -56,7 +56,7 @@ bool turningmachine::get_states(std::string &input) {
     by_state.assign(states.size(), {});
     return true;
 }
-bool turningmachine::get_startstates(std::string &input) {
+bool turingmachine::get_startstates(std::string &input) {
     int length = input.length();
     if (length < 3 || (input[1]!='q' || input[2]!='0')) {
         return false;
@@ -69,7 +69,7 @@ bool turningmachine::get_startstates(std::string &input) {
     startstates.push_back(it->second);
     return true;
 }
-bool turningmachine::get_finalstates(std::string &input) {
+bool turingmachine::get_finalstates(std::string &input) {
     int length = input.length();
     if (length < 2 || input[1]!='F') {
         return false;
@@ -87,7 +87,7 @@ bool turningmachine::get_finalstates(std::string &input) {
     }
     return true;
 }
-bool turningmachine::get_sigma(std::string &input) {
+bool turingmachine::get_sigma(std::string &input) {
     int length = input.length();
     if (length < 2 || input[1]!='S') {
         return false;
@@ -102,7 +102,7 @@ bool turningmachine::get_sigma(std::string &input) {
     }
     return true;
 }
-bool turningmachine::get_gamma(std::string &input) {
+bool turingmachine::get_gamma(std::string &input) {
     int length = input.length();
     if (length < 2 || input[1]!='G') {
         return false;
@@ -117,7 +117,7 @@ bool turningmachine::get_gamma(std::string &input) {
     }
     return true;
 }
-bool turningmachine::get_tapesize(std::string &input) {
+bool turingmachine::get_tapesize(std::string &input) {
     if (input.rfind("#N", 0) != 0) {
         return false;
     }
@@ -137,13 +137,13 @@ bool turningmachine::get_tapesize(std::string &input) {
     tapesize = count;  
     return true;
 }
-void turningmachine::init_tape() {
+void turingmachine::init_tape() {
     const std::size_t kPad = 1024;                       // 每条带预留的格子数
     tape.assign(tapesize, std::string(kPad, '_'));
     back_tape.assign(tapesize, std::string(kPad, '_'));
     tape_index.assign(tapesize, 0);
 }
-bool turningmachine::insert_delta(std::string &input){
+bool turingmachine::insert_delta(std::string &input){
     std::istringstream in(input);
     std::string from, read, write, dir, to;
     if (!(in >> from >> read >> write >> dir >> to)) return false;
@@ -168,7 +168,7 @@ bool turningmachine::insert_delta(std::string &input){
     by_state[t.current_state].push_back(idx);
     return true;
 }
-bool turningmachine::get_turningmachine(const std::string &filename) {
+bool turingmachine::get_turingmachine(const std::string &filename) {
     std::ifstream fin(filename);
     if (!fin) return false; 
     std::string line;

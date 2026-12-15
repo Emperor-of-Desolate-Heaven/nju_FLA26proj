@@ -1,5 +1,5 @@
 
-#include "turningmachine.h"
+#include "turingmachine.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -9,13 +9,13 @@
 #include <climits>
 #include <cstdlib>
 std::string trim(const std::string &s);
-turningmachine::turningmachine() : tapesize(0) ,step(0) {
+turingmachine::turingmachine() : tapesize(0) ,step(0) {
     in_sigma.fill(false);
     in_gamma.fill(false);
 }
-turningmachine::~turningmachine() {
+turingmachine::~turingmachine() {
 }
-int turningmachine::get_input(const std::string &input){
+int turingmachine::get_input(const std::string &input){
     Input=input;
     int length = input.length();
     for(int i=0;i<length;i++){
@@ -29,16 +29,16 @@ int turningmachine::get_input(const std::string &input){
     tape_index[0] = 0;
     return -1;
 }
-bool turningmachine:: init_turningmachine() {
+bool turingmachine:: init_turingmachine() {
     step = 0;
     current_state = startstates[0];
     return true;
 }
-int turningmachine::reset(const std::string& input){
+int turingmachine::reset(const std::string& input){
     init_tape();
     int bad = get_input(input);
     if (bad >= 0) return bad;      // 非法：不改状态，直接上报
-    init_turningmachine();
+    init_turingmachine();
     return -1;
 }
 bool matchs(const transition& t, const std::string& sym, int tapesize)
@@ -55,14 +55,14 @@ bool matchs(const transition& t, const std::string& sym, int tapesize)
     }
     return true;
 }
-char turningmachine::cell(int t) const {
+char turingmachine::cell(int t) const {
     int h = tape_index[t];
     if (h >= 0) return h < (int)tape[t].size() ? tape[t][h] : '_';
     int k = -h - 1;
     return k < (int)back_tape[t].size() ? back_tape[t][k] : '_';
 }
 
-void turningmachine::set_cell(int t, char c) {
+void turingmachine::set_cell(int t, char c) {
     int h = tape_index[t];
     if (h >= 0) {
         if ((int)tape[t].size() <= h) tape[t].resize(h + 1, '_');
@@ -73,7 +73,7 @@ void turningmachine::set_cell(int t, char c) {
         back_tape[t][k] = c;
     }
 }
-bool turningmachine::run_step() {
+bool turingmachine::run_step() {
     if (current_state == -1) {
         return false;
     }
@@ -105,7 +105,7 @@ bool turningmachine::run_step() {
     }
     return false;
 }
-int turningmachine::find_l(int k){
+int turingmachine::find_l(int k){
     bool find_l=false;
     int l=0;
     for(int i=back_tape[k].size()-1;i>=0;i--){
@@ -140,7 +140,7 @@ int turningmachine::find_l(int k){
         return INT_MIN;
     }
 }
-int turningmachine::find_r(int k){
+int turingmachine::find_r(int k){
     bool find_r=false;
     int r=0;
     for(int i=tape[k].size()-1;i>=0;i--){
@@ -175,7 +175,7 @@ int turningmachine::find_r(int k){
         return INT_MAX;
     }
 }
-void turningmachine::print_tape() {
+void turingmachine::print_tape() {
     int l=find_l(0);
     int r=find_r(0);
     if (l == INT_MIN || r == INT_MAX) { std::cout << '\n'; return; }
@@ -201,12 +201,12 @@ void turningmachine::print_tape() {
     std::cout<<out<<'\n';
 }
 int has_bit(int a) { return (int)std::to_string(a).size(); }
-char turningmachine::at(int t, int pos)  {
+char turingmachine::at(int t, int pos)  {
     if (pos >= 0) return pos < (int)tape[t].size() ? tape[t][pos] : '_';
     int idx = -pos - 1;
     return idx < (int)back_tape[t].size() ? back_tape[t][idx] : '_';
 }
-void turningmachine::print3(int true_l, int true_r,int g)
+void turingmachine::print3(int true_l, int true_r,int g)
 {
     int *a=new int[true_r - true_l + 1];
     int k=0;
@@ -252,7 +252,7 @@ void turningmachine::print3(int true_l, int true_r,int g)
     std::cout<< "^"<<'\n';
     delete[] a;
 } 
-void turningmachine::print_verbase() {
+void turingmachine::print_verbose() {
     int n=tapesize;
     std::cout << "Step    : " << step <<'\n';
     std::string cur;

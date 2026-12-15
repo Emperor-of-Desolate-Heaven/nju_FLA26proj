@@ -1,9 +1,9 @@
 #include <iostream>
 #include <string>
-#include "turningmachine.h"
+#include "turingmachine.h"
 using namespace std;
 int main(int argc, char* argv[]){
-    turningmachine TM;
+    turingmachine TM;
     if(argc==4)
     {
         string tm_file=argv[2];
@@ -13,7 +13,7 @@ int main(int argc, char* argv[]){
         {
             return 1;
         }
-        if(!TM.get_turningmachine(tm_file))
+        if(!TM.get_turingmachine(tm_file))
         {
             return 1;
         }
@@ -34,7 +34,7 @@ int main(int argc, char* argv[]){
         }
         else
         {
-            TM.verbase_run();
+            TM.verbose_run();
             return 0;
         }
     }
@@ -42,7 +42,7 @@ int main(int argc, char* argv[]){
     {
         string tm_file=argv[1];
         string input=argv[2];
-        if(!TM.get_turningmachine(tm_file))
+        if(!TM.get_turingmachine(tm_file))
         {
             return 1;
         }

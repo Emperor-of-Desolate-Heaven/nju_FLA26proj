@@ -1,9 +1,9 @@
-#include "turningmachine.h"
+#include "turingmachine.h"
 #include <iostream>
 #include <string>
 #include <vector>
 
-void turningmachine:: run()
+void turingmachine:: run()
 {
     while(run_step())
     {
@@ -11,14 +11,14 @@ void turningmachine:: run()
     }
     print_tape();
 }
-void turningmachine:: verbase_run()
+void turingmachine:: verbose_run()
 {
     std::cout<<"Input: "<< Input <<'\n';
     std:: cout<<"==================== RUN ===================="<<'\n';
-    print_verbase();  
+    print_verbose();  
     while(run_step())
     {
-        print_verbase();
+        print_verbose();
     }
     std::cout<<"Result: ";
     print_tape();
